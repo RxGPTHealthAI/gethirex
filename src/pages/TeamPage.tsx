@@ -25,6 +25,13 @@ import palakImg from "@/assets/team/palak.png";
 import ambroseImg from "@/assets/team/ambrose.png";
 import preranaImg from "@/assets/team/prerana.png";
 import henryImg from "@/assets/team/henry-tian.png";
+import bharathPortrait from "@/assets/team/bharath.png.asset.json";
+import chaitanyaPortrait from "@/assets/team/chaitanya-dhamdhere.png.asset.json";
+import manthanPortrait from "@/assets/team/manthan.png.asset.json";
+import merihPortrait from "@/assets/team/merih.png.asset.json";
+import shivamPortrait from "@/assets/team/shivam.png.asset.json";
+import swethaPortrait from "@/assets/team/swetha.png.asset.json";
+import udayPortrait from "@/assets/team/uday.jpeg.asset.json";
 
 type Member = {
   name: string;
@@ -125,6 +132,13 @@ const extendedTeam: Member[] = [
     bio: "Brings strong expertise in artificial intelligence, computer vision, and machine learning. Previously a Researcher and Assistant Professor at the University of Waterloo, contributing to academic publications on Explainable AI and supporting the development of graduate coursework. Published research on Sedentary Posture Recognition using CNN and YOLOv8, and is preparing work on Shortcut Learning in Basketball Shot Classifiers.",
     awards: ["USACO Gold", "PennApps", "RythmHacks", "National Math Competitions"],
     projects: "ReadBuddy — pupil detection model integrated into a reading app to personalise literacy development · OverSEA — machine learning solution combining satellite and AIS data to detect illegal fishing activities" },
+  { name: "Bharath", role: "HireXAI Team", img: bharathPortrait.url, bio: "" },
+  { name: "Chaitanya Dhamdhere", role: "HireXAI Team", img: chaitanyaPortrait.url, bio: "" },
+  { name: "Manthan", role: "HireXAI Team", img: manthanPortrait.url, bio: "" },
+  { name: "Merih", role: "HireXAI Team", img: merihPortrait.url, bio: "" },
+  { name: "Shivam", role: "HireXAI Team", img: shivamPortrait.url, bio: "" },
+  { name: "Swetha", role: "HireXAI Team", img: swethaPortrait.url, bio: "" },
+  { name: "Uday", role: "HireXAI Team", img: udayPortrait.url, bio: "" },
 ];
 
 const MemberCard = ({ m }: { m: Member }) => (
@@ -145,7 +159,7 @@ const MemberCard = ({ m }: { m: Member }) => (
     <div className="p-6">
       <h3 className="text-lg font-bold">{m.name}</h3>
       <p className="text-sm text-primary font-medium mb-3">{m.role}</p>
-      <p className="text-sm text-muted-foreground mb-3">{m.bio}</p>
+      {m.bio && <p className="text-sm text-muted-foreground mb-3">{m.bio}</p>}
       {m.awards && (
         <div className="space-y-1 mb-3">
           {m.awards.map((a, j) => (

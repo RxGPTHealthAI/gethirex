@@ -179,7 +179,7 @@ const TeamSection = ({ title, members }: { title: string; members: Member[] }) =
   return (
     <div className="mb-20">
       <h2 className="text-2xl md:text-3xl font-bold mb-8 grad-text-cyan">{title}</h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {members.map((m) => <MemberCard key={`${title}-${m.name}`} m={m} />)}
       </div>
     </div>

@@ -1,0 +1,51 @@
+name: Deploy to GitHub Pages
+
+# Manual only: nothing publishes until someone runs this from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Images uploaded in Lovable are not in the repo; fetch them from the Lovable-hosted copy.
+  LOVABLE_ASSET_ORIGIN: https://gethirex.lovable.app
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun run build
+      - name: Copy Lovable-hosted images into the build
+        run: |
+          set -euo pipefail
+          for manifest in $(git ls-files '*.asset.json'); do
+            path=$(jq -r .url "$manifest")
+            curl --fail --silent --show-error --create-dirs -o "dist$path" "$LOVABLE_ASSET_ORIGIN$path"
+          done
+      - run: node scripts/pages-postbuild.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
